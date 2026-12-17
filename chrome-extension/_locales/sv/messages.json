@@ -1,0 +1,131 @@
+{
+  "extName": {
+    "message": "SoundCloud → Volumio"
+  },
+  "extDescription": {
+    "message": "Lämnar över din inloggning på soundcloud.com till SoundCloud-pluginet i din Volumio-spelare."
+  },
+  "stepSoundCloud": {
+    "message": "Logga in på soundcloud.com"
+  },
+  "openSoundCloud": {
+    "message": "Öppna soundcloud.com och logga in"
+  },
+  "scSignedIn": {
+    "message": "Inloggad på soundcloud.com (inloggningen gäller till $1)."
+  },
+  "scSignedOut": {
+    "message": "Inte inloggad på soundcloud.com i den här webbläsaren. Logga in där först och öppna sedan det här fönstret igen."
+  },
+  "stepVolumio": {
+    "message": "Volumio"
+  },
+  "volumioAddress": {
+    "message": "Volumio-adress"
+  },
+  "saveAndTest": {
+    "message": "Spara"
+  },
+  "volumioAddressHint": {
+    "message": "Visas i SoundCloud-pluginets inställningar under \"Logga in med Chrome-tillägget\". Chrome frågar en gång om tillägget får kontakta adressen."
+  },
+  "enterAddress": {
+    "message": "Ange Volumios adress och klicka på Spara."
+  },
+  "needPermission": {
+    "message": "Klicka på Spara för att ge tillägget åtkomst till adressen."
+  },
+  "invalidAddress": {
+    "message": "Det ser inte ut som en adress. Exempel: http://volumio.local eller http://192.168.1.50"
+  },
+  "permissionDenied": {
+    "message": "Utan åtkomst till adressen kan tillägget inte nå Volumio."
+  },
+  "connecting": {
+    "message": "Ansluter…"
+  },
+  "volumioConnected": {
+    "message": "Ansluten till SoundCloud-pluginet $1."
+  },
+  "volumioSignedIn": {
+    "message": "Volumio är inloggat."
+  },
+  "volumioSignedInAs": {
+    "message": "Volumio är inloggat som $1."
+  },
+  "volumioSignedOut": {
+    "message": "Volumio är inte inloggat än."
+  },
+  "errUnreachable": {
+    "message": "Kunde inte nå $1. Kontrollera adressen, att Volumio är påslaget och att datorn är på samma nätverk. Prova IP-adressen om .local-namnet inte fungerar."
+  },
+  "errNoPlugin": {
+    "message": "Volumio svarade, men inte SoundCloud-pluginet. Kontrollera att version 2.3.0 eller senare är installerad och aktiverad, och starta om Volumio efter att pluginet installerats eller uppdaterats."
+  },
+  "errNotVolumio": {
+    "message": "Något svarade på adressen, men det verkar inte vara Volumio."
+  },
+  "errGeneric": {
+    "message": "Något gick fel: $1"
+  },
+  "stepSend": {
+    "message": "Skicka inloggningen till Volumio"
+  },
+  "handOver": {
+    "message": "Lämna över inloggningen (rekommenderas)"
+  },
+  "handOverHint": {
+    "message": "Tar bort webbläsarens kopia av inloggningen efter att den skickats. SoundClouds refresh-token kan bara användas en gång, så webbläsaren och Volumio får inte dela den. soundcloud.com ger sedan själv webbläsaren en ny, separat inloggning, så du förblir normalt inloggad."
+  },
+  "send": {
+    "message": "Skicka inloggning till Volumio"
+  },
+  "sending": {
+    "message": "Skickar…"
+  },
+  "sent": {
+    "message": "Klart – Volumio har inloggningen och förnyar den själv."
+  },
+  "sentNoRefresh": {
+    "message": "Obs: ingen refresh-token hittades, så inloggningen fungerar bara tills den går ut (inom ett dygn)."
+  },
+  "handedOver": {
+    "message": "Webbläsarens kopia togs bort; soundcloud.com ger webbläsaren en egen ny inloggning."
+  },
+  "howItWorks": {
+    "message": "Hur fungerar det?"
+  },
+  "howItWorksText": {
+    "message": "SoundCloud sparar inloggningen i cookies: en access token som går ut inom ett dygn och en refresh-token som används för att få en ny. Refresh-token är HttpOnly, så bara ett tillägg kan läsa den. Tillägget skickar soundcloud.com-cookies till SoundCloud-pluginet i din Volumio (och ingen annanstans); pluginet plockar ut inloggningen och förnyar den automatiskt. Därefter tar tillägget bort webbläsarens kopia av de två token, och soundcloud.com skapar en ny inloggning för webbläsaren från sin egen session – så Volumio och webbläsaren har varsin. Tillägget sparar inget utom Volumio-adressen."
+  },
+  "scHandedOver": {
+    "message": "Överlämnad. Ladda om soundcloud.com – den loggar normalt in webbläsaren igen med en separat inloggning."
+  },
+  "scSignedInNoExpiry": {
+    "message": "Inloggad på soundcloud.com."
+  },
+  "scExpired": {
+    "message": "Inloggningen på soundcloud.com har gått ut. Ladda om soundcloud.com (den förnyar inloggningen själv) och öppna det här fönstret igen."
+  },
+  "scNoAccess": {
+    "message": "Tillägget ser inga cookies från soundcloud.com. Ge det webbplatsåtkomst: högerklicka på tilläggets ikon > \"Kan läsa och ändra webbplatsdata\" > \"På soundcloud.com\" (eller \"På alla webbplatser\") och öppna sedan det här fönstret igen."
+  },
+  "nonLocalAddress": {
+    "message": "Adressen finns inte på ditt lokala nätverk. Klicka på Spara för att bekräfta den innan tillägget skickar något dit."
+  },
+  "nonLocalConfirm": {
+    "message": "Varning: adressen finns inte på ditt lokala nätverk. Tillägget skulle skicka din SoundCloud-inloggning dit, vilket ger åtkomst till ditt konto. Fortsätt bara om det verkligen är din Volumio. Klicka på \"Spara ändå\" för att bekräfta."
+  },
+  "saveAnyway": {
+    "message": "Spara ändå"
+  },
+  "otherDevice": {
+    "message": "Adressen svarar nu som en annan Volumio (\"$1\") än den du använde första gången (\"$2\"). Inget skickas förrän du bekräftar. Det händer efter en ominstallation/återställning av Volumio eller om en annan enhet fått adressen."
+  },
+  "trustDevice": {
+    "message": "Det här är min Volumio – använd den"
+  },
+  "notSentOtherDevice": {
+    "message": "Inte skickat: adressen tillhör nu en annan Volumio. Kontrollera och bekräfta ovan."
+  }
+}

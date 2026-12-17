@@ -12,6 +12,7 @@ export interface UIConfigElementBase<K extends UIConfigSectionKey> {
     element: UIConfigElementType;
     label: string;
     doc?: string;
+    description?: string;
     attributes?: Record<string, string>[];
     visibleIf?: {
         field: UIConfigSectionContentKeyOf<K>;
@@ -45,6 +46,7 @@ export interface UIConfigInput<K extends UIConfigSectionKey, T extends UIConfigI
 export interface UIConfigSelect<K extends UIConfigSectionKey> extends UIConfigElementBase<K> {
     element: 'select';
     doc?: string;
+    description?: string;
     value: {
         value: string;
         label: string;

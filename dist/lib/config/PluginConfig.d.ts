@@ -7,6 +7,9 @@ export interface PluginConfigSchemaEntry<T, U = false> {
 export interface PluginConfigSchema {
     credentialsType: PluginConfigSchemaEntry<'accessToken' | 'cookie'>;
     accessToken: PluginConfigSchemaEntry<string>;
+    refreshToken: PluginConfigSchemaEntry<string>;
+    refreshTokenAlternatives: PluginConfigSchemaEntry<string[], true>;
+    accessTokenExpiresAt: PluginConfigSchemaEntry<number>;
     cookie: PluginConfigSchemaEntry<string>;
     locale: PluginConfigSchemaEntry<string>;
     itemsPerPage: PluginConfigSchemaEntry<number>;

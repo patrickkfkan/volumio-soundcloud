@@ -122,6 +122,11 @@ class SoundCloudContext {
     this.#pluginConfig.set(key, schema.json ? JSON.stringify(value) : value);
   }
 
+  // Write config to disk now instead of waiting for v-conf's autosave.
+  saveConfig() {
+    this.#pluginConfig.save();
+  }
+
   getAlbumArtPlugin() {
     return this.#getSingleton('albumArtPlugin', () => this.#pluginContext.coreCommand.pluginManager.getPlugin('miscellanea', 'albumart'));
   }
