@@ -19,6 +19,7 @@ declare class SoundCloudContext {
     getConfigValue<T extends PluginConfigKey>(key: T): PluginConfigValue<T>;
     deleteConfigValue(key: string): void;
     setConfigValue<T extends PluginConfigKey>(key: T, value: PluginConfigValue<T>): void;
+    saveConfig(): void;
     getAlbumArtPlugin(): any;
     getMpdPlugin(): any;
     getStateMachine(): any;

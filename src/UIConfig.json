@@ -4,6 +4,153 @@
   },
   "sections": [
     {
+      "id": "section_account",
+      "element": "section",
+      "label": "TRANSLATE.SOUNDCLOUD_SECTION_ACCOUNT",
+      "icon": "fa-soundcloud",
+      "description": "TRANSLATE.SOUNDCLOUD_STATUS_SIGNED_OUT",
+      "content": [
+        {
+          "id": "accountRefreshNow",
+          "element": "button",
+          "label": "TRANSLATE.SOUNDCLOUD_REFRESH_NOW",
+          "description": "TRANSLATE.SOUNDCLOUD_DESC_REFRESH_NOW",
+          "doc": "TRANSLATE.SOUNDCLOUD_DOC_REFRESH",
+          "onClick": {
+            "type": "emit",
+            "message": "callMethod",
+            "data": {
+              "endpoint": "music_service/soundcloud",
+              "method": "configRefreshNow"
+            }
+          },
+          "hidden": true
+        },
+        {
+          "id": "accountSignOut",
+          "element": "button",
+          "label": "TRANSLATE.SOUNDCLOUD_SIGN_OUT",
+          "description": "TRANSLATE.SOUNDCLOUD_DESC_SIGN_OUT",
+          "onClick": {
+            "type": "emit",
+            "message": "callMethod",
+            "data": {
+              "endpoint": "music_service/soundcloud",
+              "method": "configSignOut"
+            },
+            "askForConfirm": {
+              "title": "TRANSLATE.SOUNDCLOUD_SIGN_OUT",
+              "message": "TRANSLATE.SOUNDCLOUD_CONFIRM_SIGN_OUT"
+            }
+          },
+          "hidden": true
+        },
+        {
+          "id": "accountAbout",
+          "element": "button",
+          "label": "TRANSLATE.SOUNDCLOUD_ABOUT",
+          "description": "",
+          "onClick": {
+            "type": "openUrl",
+            "url": "https://github.com/patrickkfkan/volumio-soundcloud"
+          }
+        }
+      ]
+    },
+    {
+      "id": "section_extension",
+      "element": "section",
+      "label": "TRANSLATE.SOUNDCLOUD_SECTION_EXTENSION",
+      "icon": "fa-chrome",
+      "description": "TRANSLATE.SOUNDCLOUD_SECTION_EXTENSION_DESC",
+      "content": [
+        {
+          "id": "extensionVolumioAddress",
+          "element": "input",
+          "type": "text",
+          "label": "TRANSLATE.SOUNDCLOUD_EXTENSION_ADDRESS",
+          "attributes": [
+            {
+              "readonly": "readonly"
+            }
+          ],
+          "value": "",
+          "description": "TRANSLATE.SOUNDCLOUD_DESC_EXTENSION_ADDRESS",
+          "doc": "TRANSLATE.SOUNDCLOUD_DOC_EXTENSION_USE"
+        },
+        {
+          "id": "extensionInstall",
+          "element": "button",
+          "label": "TRANSLATE.SOUNDCLOUD_EXTENSION_INSTALL",
+          "description": "TRANSLATE.SOUNDCLOUD_DESC_EXTENSION_INSTALL",
+          "doc": "TRANSLATE.SOUNDCLOUD_DOC_EXTENSION_INSTALL",
+          "onClick": {
+            "type": "openUrl",
+            "url": "https://github.com/patrickkfkan/volumio-soundcloud/releases/latest"
+          }
+        },
+        {
+          "id": "extensionReleases",
+          "element": "button",
+          "label": "TRANSLATE.SOUNDCLOUD_EXTENSION_RELEASES",
+          "description": "TRANSLATE.SOUNDCLOUD_DESC_EXTENSION_RELEASES",
+          "onClick": {
+            "type": "openUrl",
+            "url": "https://github.com/patrickkfkan/volumio-soundcloud/releases/latest"
+          }
+        }
+      ]
+    },
+    {
+      "id": "section_manual",
+      "element": "section",
+      "label": "TRANSLATE.SOUNDCLOUD_SECTION_MANUAL",
+      "icon": "fa-key",
+      "description": "TRANSLATE.SOUNDCLOUD_SECTION_MANUAL_DESC",
+      "onSave": {
+        "type": "controller",
+        "endpoint": "music_service/soundcloud",
+        "method": "configSaveCredentials"
+      },
+      "saveButton": {
+        "label": "TRANSLATE.SOUNDCLOUD_SAVE_CREDENTIALS",
+        "data": [
+          "accessToken",
+          "refreshToken",
+          "cookie"
+        ]
+      },
+      "content": [
+        {
+          "id": "accessToken",
+          "element": "input",
+          "type": "text",
+          "label": "TRANSLATE.SOUNDCLOUD_OAUTH_TOKEN",
+          "doc": "TRANSLATE.SOUNDCLOUD_DOC_MANUAL",
+          "value": "",
+          "description": "TRANSLATE.SOUNDCLOUD_DESC_OAUTH_TOKEN"
+        },
+        {
+          "id": "refreshToken",
+          "element": "input",
+          "type": "text",
+          "label": "TRANSLATE.SOUNDCLOUD_OAUTH_REFRESH_TOKEN",
+          "doc": "TRANSLATE.SOUNDCLOUD_DOC_OAUTH_REFRESH_TOKEN",
+          "value": "",
+          "description": "TRANSLATE.SOUNDCLOUD_DESC_OAUTH_REFRESH_TOKEN"
+        },
+        {
+          "id": "cookie",
+          "element": "input",
+          "type": "text",
+          "label": "TRANSLATE.SOUNDCLOUD_COOKIE_OPTIONAL",
+          "doc": "TRANSLATE.SOUNDCLOUD_DOC_COOKIE_OPTIONAL",
+          "value": "",
+          "description": "TRANSLATE.SOUNDCLOUD_DESC_COOKIE_OPTIONAL"
+        }
+      ]
+    },
+    {
       "id": "section_general",
       "element": "section",
       "label": "TRANSLATE.SOUNDCLOUD_SECTION_GENERAL",
@@ -16,9 +163,6 @@
       "saveButton": {
         "label": "TRANSLATE.SOUNDCLOUD_SAVE",
         "data": [
-          "credentialsType",
-          "accessToken",
-          "cookie",
           "locale",
           "itemsPerPage",
           "itemsPerSection",
@@ -27,75 +171,6 @@
         ]
       },
       "content": [
-        {
-          "id": "credentialsType",
-          "element": "select",
-          "label": "TRANSLATE.SOUNDCLOUD_CREDENTIALS_TYPE",
-          "value": {
-            "label": "TRANSLATE.SOUNDCLOUD_ACCESS_TOKEN",
-            "value": "accessToken"
-          },
-          "options": [
-            {
-              "label": "TRANSLATE.SOUNDCLOUD_ACCESS_TOKEN",
-              "value": "accessToken"
-            },
-            {
-              "label": "TRANSLATE.SOUNDCLOUD_COOKIE",
-              "value": "cookie"
-            }
-          ]
-        },
-        {
-          "id": "accessToken",
-          "element": "input",
-          "type": "text",
-          "label": "TRANSLATE.SOUNDCLOUD_ACCESS_TOKEN",
-          "doc": "TRANSLATE.SOUNDCLOUD_DOC_ACCESS_TOKEN",
-          "value": "",
-          "visibleIf": {
-            "field": "credentialsType",
-            "value": "accessToken"
-          }
-        },
-        {
-          "id": "accessTokenGuide",
-          "element": "button",
-          "label": "TRANSLATE.SOUNDCLOUD_ACCESS_TOKEN_GUIDE",
-          "onClick": {
-            "type": "openUrl",
-            "url": "https://github.com/patrickkfkan/soundcloud-fetch/wiki/How-to-obtain-an-access-token"
-          },
-          "visibleIf": {
-            "field": "credentialsType",
-            "value": "accessToken"
-          }
-        },
-        {
-          "id": "cookie",
-          "element": "input",
-          "type": "text",
-          "label": "TRANSLATE.SOUNDCLOUD_COOKIE",
-          "doc": "TRANSLATE.SOUNDCLOUD_DOC_COOKIE",
-          "value": "",
-          "visibleIf": {
-            "field": "credentialsType",
-            "value": "cookie"
-          }
-        },
-        {
-          "id": "cookieGuide",
-          "element": "button",
-          "label": "TRANSLATE.SOUNDCLOUD_COOKIE_GUIDE",
-          "onClick": {
-            "type": "openUrl",
-            "url": "https://github.com/patrickkfkan/soundcloud-fetch/wiki/How-to-obtain-a-cookie"
-          },
-          "visibleIf": {
-            "field": "credentialsType",
-            "value": "cookie"
-          }
-        },
         {
           "id": "locale",
           "element": "select",

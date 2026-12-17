@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header>
+    <img src="icons/icon48.png" alt="" width="28" height="28">
+    <h1 data-i18n="extName"></h1>
+  </header>
+
+  <section>
+    <h2><span class="step">1</span><span data-i18n="stepSoundCloud"></span></h2>
+    <p id="scStatus" class="status"></p>
+    <button id="openSoundCloud" class="secondary" hidden data-i18n="openSoundCloud"></button>
+  </section>
+
+  <section>
+    <h2><span class="step">2</span><span data-i18n="stepVolumio"></span></h2>
+    <label for="volumioUrl" data-i18n="volumioAddress"></label>
+    <div class="row">
+      <input id="volumioUrl" type="text" spellcheck="false" placeholder="http://volumio.local">
+      <button id="saveUrl" class="secondary" data-i18n="saveAndTest"></button>
+    </div>
+    <p class="hint" data-i18n="volumioAddressHint"></p>
+    <p id="volumioStatus" class="status"></p>
+    <button id="trustDevice" class="secondary" hidden data-i18n="trustDevice"></button>
+  </section>
+
+  <section>
+    <h2><span class="step">3</span><span data-i18n="stepSend"></span></h2>
+    <label class="check">
+      <input id="handOver" type="checkbox" checked>
+      <span data-i18n="handOver"></span>
+    </label>
+    <p class="hint" data-i18n="handOverHint"></p>
+    <button id="send" class="primary" disabled data-i18n="send"></button>
+    <p id="sendStatus" class="status"></p>
+  </section>
+
+  <footer>
+    <details>
+      <summary data-i18n="howItWorks"></summary>
+      <p data-i18n="howItWorksText"></p>
+    </details>
+  </footer>
+
+  <script src="lib.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

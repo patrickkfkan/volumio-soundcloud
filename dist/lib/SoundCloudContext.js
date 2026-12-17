@@ -115,6 +115,10 @@ class SoundCloudContext {
         const schema = PluginConfig_1.PLUGIN_CONFIG_SCHEMA[key];
         __classPrivateFieldGet(this, _SoundCloudContext_pluginConfig, "f").set(key, schema.json ? JSON.stringify(value) : value);
     }
+    // Write config to disk now instead of waiting for v-conf's autosave.
+    saveConfig() {
+        __classPrivateFieldGet(this, _SoundCloudContext_pluginConfig, "f").save();
+    }
     getAlbumArtPlugin() {
         return __classPrivateFieldGet(this, _SoundCloudContext_instances, "m", _SoundCloudContext_getSingleton).call(this, 'albumArtPlugin', () => __classPrivateFieldGet(this, _SoundCloudContext_pluginContext, "f").coreCommand.pluginManager.getPlugin('miscellanea', 'albumart'));
     }
